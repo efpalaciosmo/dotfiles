@@ -76,7 +76,7 @@
         "tooltip-format-connected": "{device_enumerate}\n\nClick: devices",
         "tooltip-format-enumerate-connected": "{device_alias}",
         "tooltip-format-enumerate-connected-battery": "{device_alias} · {device_battery_percentage}%",
-        "on-click": "~/.config/fuzzel/scripts/bluetooth"
+        "on-click": "blueman-manager"
     },
     "custom/dnd": {
         "exec": "~/.config/waybar/scripts/dnd",

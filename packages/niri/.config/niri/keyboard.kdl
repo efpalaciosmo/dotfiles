@@ -28,7 +28,7 @@ binds {
     Mod+Shift+D repeat=false hotkey-overlay-title="Quick actions hub" {
       spawn-sh "${XDG_CONFIG_HOME:-$HOME/.config}/fuzzel/scripts/launcher actions"
     }
-    Mod+Shift+B repeat=false hotkey-overlay-title="Bluetooth" { spawn-sh "${XDG_CONFIG_HOME:-$HOME/.config}/fuzzel/scripts/bluetooth"; }
+    Mod+Shift+B repeat=false hotkey-overlay-title="Bluetooth" { spawn "blueman-manager"; }
     Mod+Shift+N repeat=false hotkey-overlay-title="Wi-Fi networks" { spawn-sh "${XDG_CONFIG_HOME:-$HOME/.config}/fuzzel/scripts/wifi"; }
     Mod+Shift+S repeat=false hotkey-overlay-title="Screenshot" { spawn-sh "${XDG_CONFIG_HOME:-$HOME/.config}/fuzzel/scripts/screenshot"; }
     Mod+Shift+Y repeat=false hotkey-overlay-title="Clipboard history" { spawn-sh "${XDG_CONFIG_HOME:-$HOME/.config}/fuzzel/scripts/clipboard"; }

@@ -42,7 +42,7 @@ class NiriKeybindTests(unittest.TestCase):
     def test_bluetooth_is_a_mod_shift_menu_not_a_bare_ctrl_chord(self):
         table = binds()
         self.assertNotIn("Ctrl+B", table)
-        self.assertIn("fuzzel/scripts/bluetooth", table["Mod+Shift+B"])
+        self.assertIn("blueman-manager", table["Mod+Shift+B"])
 
     def test_files_shortcut_opens_thunar_with_the_app_id_the_float_rule_matches(self):
         bind = binds()["Mod+E"]
@@ -53,7 +53,7 @@ class NiriKeybindTests(unittest.TestCase):
     def test_every_subsystem_menu_has_a_direct_shortcut(self):
         table = binds()
         expected = {
-            "Mod+Shift+B": "scripts/bluetooth",
+            "Mod+Shift+B": "blueman-manager",
             "Mod+Shift+N": "scripts/wifi",
             "Mod+Shift+S": "scripts/screenshot",
             "Mod+Shift+Y": "scripts/clipboard",
