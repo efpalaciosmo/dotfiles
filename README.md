@@ -71,7 +71,8 @@ agent and the GNOME/GTK portals. The KDE polkit agent at
 `gniri-polkit-agent.service`; elsewhere Niri starts it directly.
 GNOME Settings provides desktop integration. Thunar is the default file manager: `Super+E`
 opens it and the system `thunar.desktop` handles `inode/directory` (set it with
-`xdg-mime default thunar.desktop inode/directory`). Install the tools and
+`xdg-mime default thunar.desktop inode/directory`), and Zathura is the default PDF viewer
+(`xdg-mime default org.pwmt.zathura-pdf-mupdf.desktop application/pdf`). Install the tools and
 fonts and configure their services through your distribution. Fonts are split by
 role. **Adwaita Sans** (GNOME's default UI font, `adwaita-sans-fonts`) covers
 everyday apps: GTK/GNOME interface and document text, window titles, and the

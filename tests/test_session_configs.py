@@ -15,6 +15,11 @@ class SessionConfigTests(unittest.TestCase):
         self.assertIn("xdg-mime default thunar.desktop inode/directory", doctor)
         self.assertNotIn("Nautilus.desktop", doctor)
 
+    def test_pdf_association_check_uses_zathura(self):
+        doctor = (ROOT / "scripts/desktop-check.py").read_text()
+        self.assertIn("pdf != 'org.pwmt.zathura-pdf-mupdf.desktop'", doctor)
+        self.assertIn("xdg-mime default org.pwmt.zathura-pdf-mupdf.desktop application/pdf", doctor)
+
     def test_portals_route_to_the_configured_desktop_backends(self):
         config = configparser.ConfigParser()
         config.read(ROOT / "packages/niri/.config/xdg-desktop-portal/niri-portals.conf")

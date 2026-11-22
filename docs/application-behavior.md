@@ -68,6 +68,13 @@ Thunar is the default file manager: `xdg-mime query default inode/directory` ret
 that same association. File chooser dialogs still use the GTK portal, not Thunar; this is
 independent of the folder-opening default.
 
+Zathura is the default PDF viewer: `xdg-mime query default application/pdf` returns
+`org.pwmt.zathura-pdf-mupdf.desktop` (needs `zathura-pdf-mupdf`). If it reports another
+handler, run `xdg-mime default org.pwmt.zathura-pdf-mupdf.desktop application/pdf`. Its chrome
+(status bar, input bar, index, highlights, recolor mode) follows the palette in
+`packages/desktop/.config/zathura/zathurarc`; documents keep their own colors unless recolor
+(`Ctrl+R`) is toggled.
+
 The `thunar` package links `~/.config/Thunar/uca.xml`, which adds a **Mount ISO** custom
 action for `.iso`/`.img` files (right-click → *Mount ISO*). It runs
 `udisksctl loop-setup --read-only` and `udisksctl mount`, so it needs only `udisks2`, which the

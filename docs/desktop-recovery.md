@@ -15,6 +15,7 @@ After applying the dotfiles and logging into Niri, run `make doctor` and check:
 | Terminal/theme | Open Ghostty with Super+Return, a Terminal=true launcher in Fuzzel and a Waybar action. Check 15-point JetBrainsMono Nerd Font, dark background and orange selection. Both Ghostty config entry points and the theme should be symlinks into this clone. |
 | Portals | Doctor checks FileChooser, ScreenCast and Secret interfaces. Pick a file and share a window/screen in an actual application. |
 | Thunar | `xdg-mime query default inode/directory` should be `thunar.desktop` (fix with `xdg-mime default thunar.desktop inode/directory`). `Super+E` should open Thunar in a dark window floating at roughly 1000×720 logical pixels. Phones (MTP) need `gvfs-mtp`; SMB shares need `gvfs-smb` (use *Network* in the sidebar or `Ctrl+L` with `smb://server/share`). |
+| PDF viewer | `xdg-mime query default application/pdf` should be `org.pwmt.zathura-pdf-mupdf.desktop` (fix with `xdg-mime default org.pwmt.zathura-pdf-mupdf.desktop application/pdf`). Opening a PDF should show Zathura with the dark `#1d1d20` surround and orange selections. |
 | Audio/notifications | Play audio, test the microphone and select devices. Run `notify-send 'Desktop test'`. |
 | Locking/sleep | `Super+Alt+L` should lock and accept your password. Confirm the session locks after 10 minutes of inactivity, the computer suspends after 30 and resuming asks for your password. |
 | Xwayland | Launch an installed X11 application and check rendering, input and clipboard. |

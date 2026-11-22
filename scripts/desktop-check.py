@@ -45,6 +45,9 @@ class Checks:
         association = self.command('directory association', 'xdg-mime', 'query', 'default', 'inode/directory')
         if association is not None and association != 'thunar.desktop':
             self.report('MISS', 'set Thunar with: xdg-mime default thunar.desktop inode/directory')
+        pdf = self.command('PDF association', 'xdg-mime', 'query', 'default', 'application/pdf')
+        if pdf is not None and pdf != 'org.pwmt.zathura-pdf-mupdf.desktop':
+            self.report('MISS', 'set Zathura with: xdg-mime default org.pwmt.zathura-pdf-mupdf.desktop application/pdf')
         for interface in ('FileChooser', 'ScreenCast', 'Secret'):
             self.command(f'portal {interface} activation', 'busctl', '--user', 'introspect',
                          'org.freedesktop.portal.Desktop', '/org/freedesktop/portal/desktop',

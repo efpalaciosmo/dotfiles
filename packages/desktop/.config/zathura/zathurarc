@@ -20,3 +20,15 @@ set notification-error-bg "#ff938c"
 set notification-error-fg "#1d1d20"
 set highlight-color "#ff780080"
 set highlight-active-color "#ff7800"
+
+# Table of contents (Tab) and page placeholders while rendering.
+set index-bg "#222226"
+set index-fg "#ffffff"
+set index-active-bg "#ff7800"
+set index-active-fg "#1d1d20"
+set render-loading-bg "#1d1d20"
+set render-loading-fg "#c0bfbc"
+
+# Dark mode (Ctrl+R) is off by default; when toggled it maps to the text-view surface.
+set recolor-lightcolor "#1d1d20"
+set recolor-darkcolor "#ffffff"
