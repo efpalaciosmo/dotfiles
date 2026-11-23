@@ -87,7 +87,7 @@ for relative in niri/scripts/lock-screen niri/scripts/session-idle niri/scripts/
     fi
 done
 
-wallpaper=${XDG_CONFIG_HOME:-$HOME/.config}/niri/backgrounds/bluesky.png
+wallpaper=${XDG_CONFIG_HOME:-$HOME/.config}/niri/backgrounds/tubes-d.png
 if [[ -s $wallpaper ]]; then
     printf 'OK   wallpaper %s -> %s\n' "$wallpaper" "$(readlink -f -- "$wallpaper")"
 else

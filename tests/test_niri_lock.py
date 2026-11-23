@@ -30,7 +30,7 @@ class NiriLockTests(unittest.TestCase):
             stub.chmod(0o755)
             config = Path(directory) / "config with spaces:colon"
             lock_config = config / "swaylock/config"
-            wallpaper = config / "niri/backgrounds/bluesky.png"
+            wallpaper = config / "niri/backgrounds/tubes-d.png"
             for path in (lock_config, wallpaper):
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text("appearance fixture")

@@ -51,7 +51,7 @@ The exact requested active window color is **#ff7800**.
    supports alpha-composited progress indicators. A translucent orange fill
    preserves notification readability. Critical notifications remain persistent
    and use an error-colored outline.
-8. Niri and Swaylock use `bluesky.png` as their wallpaper. The
+8. Niri and Swaylock use `tubes-d.png` as their wallpaper. The
    alternative Adwaita Dark image and its attribution are kept beside it.
 
 ## Palette

@@ -219,15 +219,15 @@ locks the session through `~/.config/niri/scripts/lock-screen`. In Niri,
 `swayidle` locks the session after 10 minutes of inactivity and suspends the
 computer after 30; it also locks before any suspend (power menu, power button), so
 resuming always asks for your password. Swaylock shows the
-same Bluesky wallpaper as Niri and a visible orange
+same Tubes wallpaper as Niri and a visible orange
 unlock indicator; type your password and press Enter. Caps Lock and the keyboard
 layout are shown while typing.
 Missing wallpaper or appearance settings fall back to a solid dark lock screen.
 With `swaylock` and `swayidle` installed, apply the dotfiles,
 then **log out and back in** to start the idle daemon. `make doctor` checks the
 script links, wallpaper and running idle daemon. The wallpaper is at
-`packages/niri/.config/niri/backgrounds/bluesky.png`, linked at
-`~/.config/niri/backgrounds/bluesky.png`; no absolute repository path is used.
+`packages/niri/.config/niri/backgrounds/tubes-d.png`, linked at
+`~/.config/niri/backgrounds/tubes-d.png`; no absolute repository path is used.
 Fuzzel does not support Rofi's in-launcher `?` and
 `Control+Tab` mode switching: use `Super+/` (file search), `Super+Shift+W` (windows),
 `Super+X` (commands) or the `Super+Shift+D` hub instead. Search lists only
