@@ -95,16 +95,25 @@ def browse():
 def home_files(home):
     """User files, not caches, VCS metadata or generated dependency trees."""
     generated = {"node_modules", "target", "build", "dist", "__pycache__", "venv", ".venv"}
+    # Game installs hold tens of thousands of assets; "Browse files" still reaches them.
+    bulky = {"Games"}
     for root, dirs, files in os.walk(home):
+        # Browser and Electron profiles inside ~/.config are app state, not settings.
+        if "Local State" in files and Path(root).is_relative_to(home / ".config"):
+            dirs.clear()
+            continue
         # Keep ~/.config searchable, but skip other hidden directory trees
         # (e.g. ~/.cache, ~/.local, .git and per-project virtualenvs).
         dirs[:] = sorted((d for d in dirs if d not in generated and
-                          (not d.startswith(".") or d == ".config" and Path(root) == home)),
+                          (not d.startswith(".") or d == ".config" and Path(root) == home) and
+                          not (d in bulky and Path(root) == home)),
                          key=str.casefold)
         for name in sorted(files, key=str.casefold):
             if "\n" not in name:
                 path = Path(root) / name
-                if path.is_file() and within_home(path, home):
+                # The walk never follows directory links, so only file links can
+                # escape; resolving every regular file made the search slow.
+                if path.is_file() and (not path.is_symlink() or within_home(path, home)):
                     yield path
 
 

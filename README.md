@@ -234,9 +234,10 @@ script links, wallpaper and running idle daemon. The wallpaper is at
 Fuzzel does not support Rofi's in-launcher `?` and
 `Control+Tab` mode switching: use `Super+/` (file search), `Super+Shift+W` (windows),
 `Super+X` (commands) or the `Super+Shift+D` hub instead. Search lists only
-files inside home; it skips hidden directory trees (except `~/.config`), caches,
-dependencies and generated build files for responsiveness. The file browser
-can navigate hidden folders, but cannot leave home. Clipboard history
+files inside home; it skips `~/Games`, hidden directory trees (except
+`~/.config`), browser/Electron profiles, caches, dependencies and generated build
+files for responsiveness. The file browser
+can navigate those folders, but cannot leave home. Clipboard history
 uses `wl-paste`, `wl-copy` and the
 system Python/SQLite; it keeps at most 60 text or PNG entries (4 MiB each) in
 `$XDG_RUNTIME_DIR/dotfiles/clipboard/history.sqlite3` (normally discarded
