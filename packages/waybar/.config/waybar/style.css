@@ -45,7 +45,7 @@ tooltip label { padding: 8px; color: @text; }
  * (the monitor refreshes at 120 Hz, so the fade is visible and smooth). */
 #workspaces button, #tray, #privacy, #idle_inhibitor, #custom-dnd, #bluetooth,
 #custom-network-speed, #pulseaudio, #custom-cpu, #memory, #clock, #custom-power,
-#custom-media {
+#custom-media, #language {
     margin: 4px 1px;
     padding: 0 9px;
     border-radius: 8px;
@@ -102,7 +102,7 @@ tooltip label { padding: 8px; color: @text; }
 #custom-cpu.critical, #memory.critical { color: #1d1d20; background: @error; }
 
 #idle_inhibitor:hover, #custom-dnd:hover, #bluetooth:hover, #custom-network-speed:hover,
-#pulseaudio:hover, #custom-cpu:hover, #memory:hover, #custom-media:hover {
+#pulseaudio:hover, #custom-cpu:hover, #memory:hover, #custom-media:hover, #language:hover {
     background: @raised;
 }
 

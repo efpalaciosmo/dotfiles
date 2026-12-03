@@ -103,6 +103,44 @@ esac
         self.assertIn(data["alt"], CONFIG["custom/cpu"]["format-icons"])
 
 
+class KeyboardLayoutTests(unittest.TestCase):
+    def test_waybar_switches_between_the_configured_niri_layouts(self):
+        keyboard = (ROOT / "packages/niri/.config/niri/input.kdl").read_text()
+        self.assertIn('layout "us,latam"', keyboard)
+        self.assertIn("niri/language", CONFIG["modules-right"])
+        module = CONFIG["niri/language"]
+        # With per-layout names Waybar passes them as the only argument of "format";
+        # named fields such as {short} make the whole module fail to render.
+        self.assertTrue(module["format"].endswith("{}"))
+        self.assertEqual((module["format-en"], module["format-es"]), ("US", "LATAM"))
+        self.assertTrue(module["on-click"].endswith("scripts/keyboard-layout"))
+        self.assertEqual(module["on-click-right"], "niri msg action switch-layout next")
+
+    def test_picker_marks_the_current_layout_and_switches_by_index(self):
+        script = ROOT / "packages/fuzzel/.config/fuzzel/scripts/keyboard-layout"
+        layouts = json.dumps({"names": ["English (US)", "Spanish (Latin American)"],
+                              "current_idx": 0})
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            stubs = {
+                "niri": f"case \"$2\" in --json|keyboard-layouts) echo '{layouts}';; "
+                        'action) echo "$@" >"$ROOT/niri";; esac\n',
+                "fuzzel": 'cat >"$ROOT/menu"\ngrep Spanish "$ROOT/menu"\n',
+                "notify-send": "exit 0\n",
+            }
+            for command, body in stubs.items():
+                stub = root / command
+                stub.write_text("#!/bin/sh\n" + body)
+                stub.chmod(0o755)
+            env = {**os.environ, "PATH": f"{root}:{os.environ['PATH']}", "ROOT": directory}
+            result = subprocess.run([str(script)], env=env, text=True,
+                                    capture_output=True, timeout=10)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual((root / "menu").read_text().splitlines(),
+                             ["●  English (US)", "   Spanish (Latin American)"])
+            self.assertEqual((root / "niri").read_text().strip(), "msg action switch-layout 1")
+
+
 class AudioPickerTests(unittest.TestCase):
     SCRIPT = ROOT / "packages/fuzzel/.config/fuzzel/scripts/audio"
 

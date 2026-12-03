@@ -50,6 +50,11 @@ class NiriKeybindTests(unittest.TestCase):
         rules = (ROOT / "packages/niri/.config/niri/rules.kdl").read_text()
         self.assertIn('app-id=r#"^[Tt]hunar$"#', rules)
 
+    def test_space_switches_the_keyboard_layout_and_shift_opens_its_menu(self):
+        table = binds()
+        self.assertIn('switch-layout "next"', table["Mod+Space"])
+        self.assertIn("scripts/keyboard-layout", table["Mod+Shift+Space"])
+
     def test_every_subsystem_menu_has_a_direct_shortcut(self):
         table = binds()
         expected = {

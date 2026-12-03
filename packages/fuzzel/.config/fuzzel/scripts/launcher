@@ -20,6 +20,7 @@ if [[ "$mode" == actions ]]; then
         "$(entry "Wi-Fi" "Super+Shift+N")" \
         "$(entry "Connections")" \
         "$(entry "Bluetooth" "Super+Shift+B")" \
+        "$(entry "Keyboard layout" "Super+Shift+Space")" \
         "$(entry "System monitor" "Super+Shift+M")" \
         "$(entry "Disk usage")" \
         "$(entry "Power" "Super+Shift+P")" || true)
@@ -36,6 +37,7 @@ if [[ "$mode" == actions ]]; then
         "Wi-Fi") exec "$script_dir/wifi" ;;
         "Connections") missing_commands nm-connection-editor || exit 1; exec nm-connection-editor ;;
         "Bluetooth") exec "$script_dir/bluetooth" ;;
+        "Keyboard layout") exec "$script_dir/keyboard-layout" ;;
         "System monitor") exec "${XDG_CONFIG_HOME:-$HOME/.config}/waybar/scripts/terminal-tool" monitor ;;
         "Disk usage") exec "${XDG_CONFIG_HOME:-$HOME/.config}/waybar/scripts/terminal-tool" disk ;;
         "Power") exec "$script_dir/power-menu" ;;

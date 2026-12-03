@@ -10,6 +10,12 @@ binds {
     //   Mod+Shift+/        shows this list; the Quick actions hub prints each shortcut.
     Mod+Shift+Slash repeat=false hotkey-overlay-title="Show shortcuts" { show-hotkey-overlay; }
 
+    // Keyboard layout: Space is in the same place on both layouts.
+    Mod+Space repeat=false hotkey-overlay-title="Switch keyboard layout" { switch-layout "next"; }
+    Mod+Shift+Space repeat=false hotkey-overlay-title="Keyboard layout menu" {
+      spawn-sh "${XDG_CONFIG_HOME:-$HOME/.config}/fuzzel/scripts/keyboard-layout"
+    }
+
     // Launch
     Mod+Return repeat=false hotkey-overlay-title="Terminal" { spawn "ghostty"; }
     // Thunar's Wayland app-id is "thunar"; rules.kdl floats it like the other utilities.

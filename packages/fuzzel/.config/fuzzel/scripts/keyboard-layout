@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# Pick the Niri keyboard layout with fuzzel (launched from the Waybar keyboard module).
+set -euo pipefail
+
+script_dir=${BASH_SOURCE[0]%/*}
+# shellcheck source=common
+. "$script_dir/common"
+
+missing_commands fuzzel niri jq || exit 1
+
+layout_error() {
+    notify_user "Keyboard" "$1"
+    printf 'Keyboard: %s\n' "$1" >&2
+    exit 1
+}
+
+# One menu line per layout, in Niri's order, so the line number is the layout index.
+layouts=$(niri msg --json keyboard-layouts 2>/dev/null | jq -r '
+    .current_idx as $current
+    | .names | to_entries[]
+    | (if .key == $current then "●  " else "   " end) + .value') ||
+    layout_error "Could not read the keyboard layouts."
+
+[[ -n $layouts ]] || layout_error "No keyboard layouts found."
+mapfile -t options <<<"$layouts"
+
+choice=$(menu "Keyboard" "${options[@]}" || true)
+[[ -n $choice ]] || exit 0
+
+for i in "${!options[@]}"; do
+    if [[ ${options[$i]} == "$choice" ]]; then
+        niri msg action switch-layout "$i" || layout_error "Could not switch the layout."
+        exit 0
+    fi
+done

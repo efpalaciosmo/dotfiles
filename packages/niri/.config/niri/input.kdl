@@ -3,7 +3,9 @@
 
 input {
     keyboard {
+        // The first layout is the login default; switch from the Waybar module.
         xkb {
+            layout "us,latam"
         }
         repeat-delay 700
         repeat-rate 22

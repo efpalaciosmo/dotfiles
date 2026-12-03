@@ -8,7 +8,7 @@
     "margin-right": 12,
     "modules-left": ["niri/workspaces", "niri/window"],
     "modules-center": ["custom/media"],
-    "modules-right": ["tray", "privacy", "custom/dnd", "idle_inhibitor", "custom/sep1", "bluetooth", "custom/network-speed", "pulseaudio", "pulseaudio#mic", "custom/cpu", "memory", "custom/sep2", "clock", "custom/power"],
+    "modules-right": ["tray", "privacy", "custom/dnd", "idle_inhibitor", "custom/sep1", "niri/language", "bluetooth", "custom/network-speed", "pulseaudio", "pulseaudio#mic", "custom/cpu", "memory", "custom/sep2", "clock", "custom/power"],
 
 
     "custom/sep1": { "format": "│", "tooltip": false },
@@ -64,6 +64,13 @@
         "format-icons": { "activated": "󰅶", "deactivated": "󰾪" },
         "tooltip-format-activated": "Idle inhibited · click to allow",
         "tooltip-format-deactivated": "Idle allowed · click to inhibit"
+    },
+    "niri/language": {
+        "format": "<span color='#c0bfbc'>󰌌</span>  {}",
+        "format-en": "US",
+        "format-es": "LATAM",
+        "on-click": "~/.config/fuzzel/scripts/keyboard-layout",
+        "on-click-right": "niri msg action switch-layout next"
     },
     "bluetooth": {
         "format": "<span color='#a8a7a4'>󰂲</span>",

@@ -178,7 +178,8 @@ Waybar, the launcher and notifications follow the compositor's output scale;
 no global GTK scale is forced. The bar sits at the
 bottom and keeps playback, download/upload speed in Mb/s, audio,
 load and clock visible. Hover for details; click the network indicator
-for the Wi-Fi menu (right click for connection settings), the clock for
+for the Wi-Fi menu (right click for connection settings), the keyboard indicator
+to pick the US or Latin American Spanish layout (right click switches directly), the clock for
 a calendar, and CPU or memory for a system monitor (`btop` if installed, `top`
 otherwise).
 
@@ -204,6 +205,8 @@ instead of focusing, and `Super+Alt+L` locks (`Super+L` is focus right). Press
 | `Super+Shift+W` | Window list |
 | `Super+Shift+B` | Bluetooth |
 | `Super+Shift+N` | Wi-Fi |
+| `Super+Space` | Switch keyboard layout (US / Latin American Spanish) |
+| `Super+Shift+Space` | Keyboard layout menu |
 | `Super+Shift+S` | Screenshots (`Print`, `Ctrl+Print`, `Alt+Print` also work) |
 | `Super+Shift+Y` | Clipboard history (yank) |
 | `Super+Shift+M` | System monitor |
