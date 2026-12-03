@@ -50,3 +50,5 @@ _append_path /opt/Sidra
 export PATH
 
 unset -f _prepend_path _append_path
+
+export PATH="$HOME/.elan/bin:$PATH"
